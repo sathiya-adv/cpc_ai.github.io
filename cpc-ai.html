@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CPC Smart Section Navigator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CPC Smart Section Navigator</h1>
+    <p>Type a CPC Section or Legal Term</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="notes.html">Notes</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="cpc-ai.html">AI Navigator</a>
+</nav>
+
+<section style="padding:20px;">
+
+    <input type="text" id="userInput" 
+           placeholder="Example: Section 11, Decree, Res Judicata"
+           style="width:70%; padding:10px;">
+    
+    <button onclick="searchCPC()" 
+            style="padding:10px 20px; background-color:#00509e; color:white;">
+        Search
+    </button>
+
+    <div id="result" style="margin-top:20px; padding:15px; background:#f4f4f4;"></div>
+
+</section>
+
+<script>
+
+function searchCPC() {
+
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let result = "";
+
+    if (input.includes("section 11") || input.includes("res judicata")) {
+        result = "<h3>Section 11 – Res Judicata</h3>" +
+        "<p>This section bars re-litigation of matters already decided by a competent court.</p>" +
+        "<p><strong>Unit:</strong> Jurisdiction & Institution of Suits</p>" +
+        "<p><strong>Example:</strong> If a dispute is decided once, it cannot be reopened.</p>";
+    }
+
+    else if (input.includes("decree")) {
+        result = "<h3>Section 2(2) – Decree</h3>" +
+        "<p>A decree is the formal expression of adjudication conclusively determining rights.</p>" +
+        "<p><strong>Unit:</strong> Definitions</p>";
+    }
+
+    else if (input.includes("judgment")) {
+        result = "<h3>Section 2(9) – Judgment</h3>" +
+        "<p>Statement given by the judge of the grounds of a decree or order.</p>";
+    }
+
+    else if (input.includes("execution")) {
+        result = "<h3>Execution of Decree</h3>" +
+        "<p>Execution means enforcement of a decree through legal process.</p>" +
+        "<p><strong>Unit:</strong> Unit IV – Execution</p>";
+    }
+
+    else if (input.includes("limitation")) {
+        result = "<h3>Law of Limitation</h3>" +
+        "<p>Prescribes time limits within which legal proceedings must be initiated.</p>" +
+        "<p><strong>Unit:</strong> Unit V – Limitation</p>";
+    }
+
+    else {
+        result = "<h3>No Direct Match Found</h3>" +
+        "<p>Please refer to CPC Bare Act or try another keyword.</p>";
+    }
+
+    document.getElementById("result").innerHTML = result;
+}
+
+</script>
+
+<footer>
+    <p>© 2026 CPC Course Portal | Faculty: C.A. Sathiya</p>
+</footer>
+
+</body>
+</html>
